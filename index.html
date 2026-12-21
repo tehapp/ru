@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Россия РП — мобильный город</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-root">
+  <div id="world"></div>
+  <div id="orientation-guard"><div class="rotate-symbol">↻</div><h2>Поверните устройство</h2><p>«Россия РП» рассчитана на горизонтальный экран.</p></div>
+  <div id="loading-screen" class="screen-cover">
+    <div class="brand-mark">Р<span>РП</span></div><h1>РОССИЯ РП</h1><p class="muted">Загрузка городского мира</p>
+    <div class="loading-track"><i></i></div><p id="loading-status" class="tiny muted">Подготовка 3D-движка…</p>
+  </div>
+  <section id="launcher" class="screen-cover hidden">
+    <div class="launcher-panel">
+      <div class="launcher-top"><div class="brand-mark small">Р<span>РП</span></div><div><div class="eyebrow">MOBILE ROLEPLAY</div><h1>РОССИЯ РП</h1></div><div class="build-pill">v1.0.0</div></div>
+      <p class="launcher-sub">Твой город. Твои правила. Твоя история.</p>
+      <div class="launcher-grid">
+        <div class="launcher-main">
+          <label class="field-label" for="player-name">ИГРОВОЕ ИМЯ</label>
+          <input id="player-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Имя_Фамилия" value="Alex_Romanov">
+          <label class="field-label">ВЫБЕРИ СЕРВЕР</label>
+          <div class="server-row">
+            <button class="server-card selected" data-server="Москва"><span class="server-number">#1</span><strong>МОСКВА</strong><small><b class="online-dot"></b> Онлайн · 842</small></button>
+            <button class="server-card" data-server="Санкт-Петербург"><span class="server-number">#2</span><strong>САНКТ-ПЕТЕРБУРГ</strong><small><b class="online-dot"></b> Онлайн · 617</small></button>
+          </div>
+          <label class="field-label">ПЕРСОНАЖ</label>
+          <div class="skin-picker"><button class="skin-arrow" data-skin-step="-1">‹</button><div class="skin-preview"><div id="skin-avatar" class="avatar-silhouette">А</div><div><strong id="skin-name">Городской</strong><small id="skin-desc">Повседневный стиль</small></div></div><button class="skin-arrow" data-skin-step="1">›</button></div>
+        </div>
+        <div class="launcher-side">
+          <div class="field-label">ГРАФИКА</div>
+          <div class="quality-options"><button data-quality="low">Низкая</button><button class="selected" data-quality="medium">Средняя</button><button data-quality="high">Высокая</button></div>
+          <div class="settings-note"><span class="status-pip"></span><span id="quality-summary">Сбалансированная дальность, тени и трафик</span></div>
+          <div class="launcher-tip"><strong>ПОДСКАЗКА</strong><p>Исследуй город, выполняй задания, покупай транспорт и развивай собственный бизнес.</p></div>
+        </div>
+      </div>
+      <button id="play-button" class="primary-button">ВОЙТИ В ГОРОД <span>→</span></button>
+      <div class="launcher-footer"><span>ОДИНОЧНЫЙ РЕЖИМ</span><span>СОХРАНЕНИЕ НА УСТРОЙСТВЕ</span></div>
+    </div>
+  </section>
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="player-card glass"><div class="level-badge" id="hud-level">1</div><div class="player-meta"><strong id="hud-name">Alex_Romanov</strong><span><b id="hud-money">25 000 ₽</b> <i>·</i> <span id="hud-server">Москва #1</span></span></div></div>
+      <div class="location-card glass"><span class="location-pin">⌖</span><div><small>ВАША ЛОКАЦИЯ</small><strong id="hud-location">Вокзал</strong></div></div>
+      <div class="right-hud"><div class="wanted glass" id="wanted-stars">☆☆☆☆☆☆</div><div class="weather-pill glass"><span id="weather-icon">☀</span><span id="hud-clock">12:00</span></div></div>
+    </div>
+    <div class="minimap-frame glass"><canvas id="minimap" width="180" height="180"></canvas><div class="map-caption">ГОРОД</div></div>
+    <div id="toast-stack"></div>
+    <div id="chat-feed" class="glass"><div class="chat-head"><span>ГОРОДСКОЙ ЧАТ</span><button data-action="toggle-chat">−</button></div><div id="chat-lines"><div class="chat-line system">Добро пожаловать в Россию РП. Подойди к NPC на вокзале.</div></div></div>
+    <div id="interaction-hint" class="glass hidden"><span class="hint-key">ALT</span><span id="interaction-label">Взаимодействовать</span></div>
+    <div id="vehicle-hint" class="glass hidden"><span class="hint-key">F</span><span>Сесть / выйти из авто</span></div>
+    <div id="speedometer" class="glass hidden"><div><strong id="speed-value">0</strong><small>КМ/Ч</small></div><span id="fuel-value">⛽ 100%</span></div>
+    <div id="vehicle-info" class="glass hidden"><span id="vehicle-model">ВАЗ-2107</span><span id="vehicle-gear">N</span></div>
+    <div id="joystick" class="control-stick"><div class="stick-ring"></div><div id="stick-knob" class="stick-knob"></div></div>
+    <div class="quick-buttons"><button class="round-control" data-action="toggle-chat">▤</button><button class="round-control" data-action="inventory">▣</button><button class="round-control" data-action="phone">▯</button></div>
+    <div class="action-buttons">
+      <button id="btn-alt" class="action-control contextual hidden" data-action="interact"><span>ALT</span><small>ДЕЙСТВИЕ</small></button>
+      <button id="btn-car" class="action-control contextual hidden" data-action="vehicle"><span>F</span><small>АВТО</small></button>
+      <button id="btn-jump" class="action-control" data-action="jump"><span>↟</span><small>ПРЫЖОК</small></button>
+      <button id="btn-pulse" class="action-control" data-action="pulse"><span>✦</span><small>ИМПУЛЬС</small></button>
+      <button id="btn-nitro" class="action-control hidden" data-action="nitro"><span>🔥</span><small>NITRO</small></button>
+      <button id="btn-radio" class="action-control hidden" data-action="radio"><span>♫</span><small>РАДИО</small></button>
+    </div>
+    <div id="chat-input-wrap" class="glass hidden"><input id="chat-input" autocomplete="off" placeholder="Сообщение или команда…"><button data-action="send-chat">ОТПРАВИТЬ</button></div>
+    <div id="hand-watch" class="hand-watch hidden">12:00</div>
+  </div>
+  <div id="modal-layer" class="hidden"><div class="modal-backdrop" data-action="close-modal"></div><section id="modal-card" class="modal-card glass" role="dialog" aria-modal="true"><div class="modal-header"><div><div class="eyebrow" id="modal-eyebrow">РОССИЯ РП</div><h2 id="modal-title">Панель</h2></div><button class="close-button" data-action="close-modal">×</button></div><div id="modal-content" class="modal-content"></div></section></div>
+  <div id="fatal-screen" class="screen-cover hidden"><div class="fatal-card"><div class="brand-mark">Р<span>РП</span></div><h2>Не удалось запустить 3D-мир</h2><p id="fatal-message">Проверь подключение к интернету для загрузки Three.js.</p><button class="primary-button" onclick="location.reload()">ПОВТОРИТЬ</button></div></div>
+</div>
+<script>
+(function(){
+ const status=document.getElementById('loading-status');
+ const files=['js/config.js','js/world.js','js/vehicles.js','js/systems.js','js/ui.js','js/main.js'];
+ function local(i){if(i>=files.length){window.RR.boot();return;}const s=document.createElement('script');s.src=files[i];s.onload=()=>local(i+1);s.onerror=()=>{document.getElementById('fatal-message').textContent='Не удалось прочитать '+files[i]+'. Распакуйте архив целиком.';document.getElementById('fatal-screen').classList.remove('hidden');};document.body.appendChild(s);}
+ function three(urls,i){status.textContent='Загрузка графического движка…';if(i>=urls.length){document.getElementById('fatal-message').textContent='Three.js не загрузился. Для первого запуска требуется интернет-соединение.';document.getElementById('fatal-screen').classList.remove('hidden');return;}const s=document.createElement('script');s.src=urls[i];s.onload=()=>window.THREE?local(0):three(urls,i+1);s.onerror=()=>three(urls,i+1);document.head.appendChild(s);}
+ three(['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','https://unpkg.com/three@0.160.0/build/three.min.js'],0);
+})();
+</script>
+</body></html>
